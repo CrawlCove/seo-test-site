@@ -1,4 +1,4 @@
-<a href="https://crawlcove.com/download?utm_source=github&utm_medium=readme&utm_campaign=seo-test-site"><img src="https://raw.githubusercontent.com/CrawlCove/.github/main/banners/seo-test-site.svg" width="1200" alt="seo-test-site: A deliberately broken SEO test site with every planted problem and its expected finding listed, for testing any SEO crawler." /></a>
+<a href="https://crawlcove.com/download?utm_source=github&utm_medium=referral&utm_campaign=seo-test-site"><img src="https://raw.githubusercontent.com/CrawlCove/.github/main/banners/seo-test-site.svg" width="1200" alt="seo-test-site: A deliberately broken SEO test site with every planted problem and its expected finding listed, for testing any SEO crawler." /></a>
 
 # seo-test-site
 
@@ -42,7 +42,7 @@ It is useful for comparing crawlers, for regression-testing your own crawler or 
 
 ## Works with Crawl Cove
 
-Every problem here maps to a check in [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=seo-test-site), the desktop SEO crawler, and the check id is in the last column of ISSUES.md.
+Every problem here maps to a check in [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=referral&utm_campaign=seo-test-site), the desktop SEO crawler, and the check id is in the last column of ISSUES.md.
 
 ## Build it yourself
 

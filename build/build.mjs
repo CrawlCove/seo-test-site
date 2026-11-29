@@ -160,7 +160,7 @@ Site: ${BASE}
 
 This file is generated from \`build/pages.mjs\` together with the pages, so it always matches what is deployed. The same list is in [\`issues.json\`](issues.json) for scripts that score a crawler automatically.
 
-**${issues.length} planted problems** across ${pages.length} pages and ${extraSitemapUrls.length} sitemap-only URL. Each row says what is wrong, what a crawler should report, and which [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=seo-test-site) check reports it.
+**${issues.length} planted problems** across ${pages.length} pages and ${extraSitemapUrls.length} sitemap-only URL. Each row says what is wrong, what a crawler should report, and which [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=referral&utm_campaign=seo-test-site) check reports it.
 
 ## How to score a crawler
 
