@@ -217,6 +217,16 @@ export const pages = [
     desc: 'Pick any three Harbour Lights travel tins and we pack them in a printed gift box with a handwritten card.',
     h1: null,
     preH1: '<h2>Gift box of three tins</h2>',
+    jsonld: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: 'Gift box of three tins',
+        image: BASE + 'img/tide-pool.png',
+        offers: { '@type': 'Offer', price: '30.00', priceCurrency: 'GBP', availability: 'https://schema.org/InStock' },
+        aggregateRating: { '@type': 'AggregateRating', ratingValue: '0.0', reviewCount: '0' },
+      },
+    ],
     body: p(
       'The gift box is the easiest present we sell. Choose any three tins from the range, tell us who it is for, and we pack them in a printed box with tissue and a handwritten card. Most people mix one fresh scent, one floral and one smoky so the recipient can find a favourite.',
       'The box is made from recycled board and printed with vegetable inks in a small print shop in Bedminster. There is no plastic in the packaging at all; the tins are wrapped in paper and the box is closed with a paper seal.',
@@ -232,6 +242,15 @@ export const pages = [
     desc: 'Twelve scented soy tea lights in aluminium-free cups, four hours each, in any scent from the range.',
     h1: 'Tea lights, pack of twelve',
     canonical: ['products/tea-lights.html', 'shop/index.html'],
+    jsonld: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: 'Tea lights, pack of twelve',
+        image: BASE + 'img/tide-pool.png',
+        offers: { '@type': 'Offer', availability: 'https://schema.org/InStock', url: BASE + 'products/tea-lights.html' },
+      },
+    ],
     body: p(
       'Our tea lights come in compostable plant fibre cups instead of aluminium, which means they can go in the food waste bin once they are finished. Each one burns for about four hours and is poured in the same wax and scents as the jar candles.',
       'A pack holds twelve of a single scent. They are made for oil burners and lanterns as much as for the table, so the wicks are a touch shorter than usual to keep the flame low inside a burner.',
@@ -404,6 +423,16 @@ export const pages = [
     title: 'Five Candle Wax Blends, Tested | Harbour Lights',
     desc: 'We poured the same scent in five wax blends and compared scent throw, frosting and burn time over a month.',
     h1: 'Choosing a candle wax',
+    jsonld: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: [
+          { '@type': 'Question', name: 'Which wax throws scent best?', acceptedAnswer: { '@type': 'Answer', text: 'A coconut blend in the first week, then soy.' } },
+          { '@type': 'Question', name: '', acceptedAnswer: { '@type': 'Answer', text: '' } },
+        ],
+      },
+    ],
     body: p(
       'Last winter we poured Tide Pool in five different waxes: straight soy, straight rapeseed, a soy and coconut blend, a rapeseed and coconut blend, and the soy and rapeseed mix we use now. Each candle burned for four hours a day for a month.',
       'Coconut blends had the strongest scent throw in the first week but softened in a warm room and sweated oil onto the surface. Straight rapeseed frosted badly, leaving white crystals on the glass that customers read as a fault. Straight soy was fine but tunnelled more easily in a cold kitchen.',
@@ -416,6 +445,15 @@ export const pages = [
     title: 'Soy vs Paraffin Candles Compared | Harbour Lights',
     desc: 'Soy and paraffin compared honestly: soot, scent throw, price and where each wax comes from.',
     h1: 'Choosing a candle wax',
+    jsonld: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: 'Soy vs paraffin candles compared',
+        datePublished: 'Thursday, October 2, 2026 at 9:00 am +0100',
+        author: { '@type': 'Person', name: 'Mara Penhallow' },
+      },
+    ],
     body: p(
       'Paraffin is refined from crude oil. Soy wax is hydrogenated soybean oil. Both burn cleanly when the wick is the right size, and both soot when it is not, so most of the soot claims made about paraffin are really claims about badly wicked candles.',
       'The differences that are real are smaller and more practical. Paraffin holds fragrance oil readily and throws scent hard from a cold candle; soy needs to melt a full pool before it smells strong. Paraffin is cheaper. Soy is softer, which is why it suits jars and tins but not free-standing pillars.',
@@ -482,6 +520,17 @@ export const pages = [
     desc: 'Ten habits that make a candle last longer, burn cleaner and smell stronger, from trimming wicks to the last centimetre.',
     h1: 'Ten candle care tips',
     canonicalUrl: BASE.replace(/\/$/, '') + '/blog',
+    jsonld: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: BASE },
+          { '@type': 'ListItem', position: 2, name: '', item: BASE + 'blog/' },
+          { '@type': 'ListItem', position: 3, name: 'Ten candle care tips' },
+        ],
+      },
+    ],
     body:
       '<ol>\n' +
       [
@@ -955,7 +1004,7 @@ export const issues = [
   { id: 'TS-11', area: 'Headings', pages: ['blog/heading-skip.html'], planted: 'H1 is followed directly by H4s (no H2 or H3).', expect: 'Skipped heading level.', check: 'heading-order' },
   { id: 'TS-12', area: 'Indexing', pages: ['products/archive-sale.html'], planted: 'meta robots noindex on a page that is linked from the shop and listed in sitemap.xml.', expect: 'Noindex page; noindex URL in the sitemap.', check: 'robots-noindex, sitemap-non-indexable-url' },
   { id: 'TS-13', area: 'Indexing', pages: ['blog/nofollow-page.html'], planted: 'meta robots "index, nofollow".', expect: 'Page tells crawlers not to follow its links.', check: 'robots-nofollow' },
-  { id: 'TS-14', area: 'Canonicals', pages: ['blog/old-guide.html'], planted: 'Canonical points to blog/first-burn-guide.html, which answers 404.', expect: 'Canonical target is broken (4xx).', check: 'canonical' , alsoExpected: ['sitemap-non-indexable-url (the sitemap lists a page whose canonical names another URL)'] },
+  { id: 'TS-14', area: 'Canonicals', pages: ['blog/old-guide.html'], planted: 'Canonical points to blog/first-burn-guide.html, which answers 404.', expect: 'Canonical target is broken (4xx).', check: 'canonical-to-noindex' , alsoExpected: ['sitemap-non-indexable-url (the sitemap lists a page whose canonical names another URL)'] },
   { id: 'TS-15', area: 'Canonicals', pages: ['blog/winter-guide.html'], planted: 'Canonical points to products/archive-sale.html, which is noindex.', expect: 'Canonical points at a noindex page.', check: 'canonical-to-noindex' , alsoExpected: ['sitemap-non-indexable-url (the sitemap lists a page whose canonical names another URL)'] },
   { id: 'TS-16', area: 'Canonicals', pages: ['blog/care-tips.html'], planted: 'Canonical is .../seo-test-site/blog with no trailing slash, which GitHub Pages answers with a 301 to /blog/.', expect: 'Canonical points at a redirect.', check: 'canonical-to-redirect' , alsoExpected: ['sitemap-non-indexable-url (the sitemap lists a page whose canonical names another URL)'] },
   { id: 'TS-17', area: 'Canonicals', pages: ['blog/http-canonical.html'], planted: 'Canonical uses http:// on an https site.', expect: 'Insecure (http) canonical.', check: 'insecure-canonical' },
@@ -995,6 +1044,11 @@ export const issues = [
   { id: 'TS-48', area: 'International', pages: ['intl/en/index.html', 'intl/fr/index.html'], planted: 'The English page lists the French one as an alternate; the French page does not link back.', expect: 'hreflang missing return link.', check: 'hreflang' },
   { id: 'TS-49', area: 'International', pages: ['intl/de/index.html'], planted: 'hreflang="en-UK" (the region code for the United Kingdom is GB).', expect: 'Invalid hreflang code.', check: 'hreflang' },
   { id: 'TS-50', area: 'Structured data', pages: ['products/ember.html'], planted: 'One JSON-LD block has a trailing comma (invalid JSON); a second Product block has no name.', expect: 'Unparseable JSON-LD; Product missing a required property.', check: 'schema-validity' },
+  { id: 'TS-56', area: 'Structured data', pages: ['products/gift-box.html'], planted: 'The Product carries aggregateRating with ratingValue "0.0" and reviewCount "0", as many shop templates print on a product nobody has reviewed.', expect: 'A rating Google cannot show (a count of 0).', check: 'schema-validity' },
+  { id: 'TS-57', area: 'Structured data', pages: ['products/tea-lights.html'], planted: 'The Product has an Offer with availability and a url but no price.', expect: "Product offer has no price, which Google's product snippet requires.", check: 'schema-validity' },
+  { id: 'TS-58', area: 'Structured data', pages: ['blog/wax-blends.html'], planted: 'An FAQPage whose second Question has an empty name and an Answer with empty text.', expect: 'FAQ question with no question text and no answer text.', check: 'schema-validity' },
+  { id: 'TS-59', area: 'Structured data', pages: ['blog/soy-vs-paraffin.html'], planted: 'BlogPosting datePublished is "Thursday, October 2, 2026 at 9:00 am +0100", as some Shopify themes print it, not ISO 8601.', expect: 'A date that is not ISO 8601 (low).', check: 'schema-validity' },
+  { id: 'TS-60', area: 'Structured data', pages: ['blog/care-tips.html'], planted: 'A BreadcrumbList whose second ListItem has "name": "".', expect: 'Breadcrumb item with no name.', check: 'schema-validity' },
   { id: 'TS-51', area: 'Social', pages: ['blog/no-social.html'], planted: 'No Open Graph or Twitter Card tags.', expect: 'Missing social meta.', check: 'social-meta' },
   { id: 'TS-52', area: 'Local', pages: ['contact/index.html'], planted: 'A street address with a UK postcode and phone number in the main content; no LocalBusiness markup anywhere.', expect: 'Local business markup missing.', check: 'local-business-markup-missing' },
 ]

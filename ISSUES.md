@@ -4,7 +4,7 @@ Site: https://crawlcove.github.io/seo-test-site/
 
 This file is generated from `build/pages.mjs` together with the pages, so it always matches what is deployed. The same list is in [`issues.json`](issues.json) for scripts that score a crawler automatically.
 
-**55 planted problems** across 53 pages and 1 sitemap-only URL. Each row says what is wrong, what a crawler should report, and which [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=referral&utm_campaign=seo-test-site) check reports it.
+**60 planted problems** across 53 pages and 1 sitemap-only URL. Each row says what is wrong, what a crawler should report, and which [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=referral&utm_campaign=seo-test-site) check reports it.
 
 ## How to score a crawler
 
@@ -51,7 +51,7 @@ Some pages trigger a second, expected finding as a side effect (for example the 
 
 | ID | URL | What is planted | A crawler should report | Crawl Cove check |
 |---|---|---|---|---|
-| TS-14 | [blog/old-guide.html](https://crawlcove.github.io/seo-test-site/blog/old-guide.html) | Canonical points to blog/first-burn-guide.html, which answers 404. | Canonical target is broken (4xx). Also expected: `sitemap-non-indexable-url` (the sitemap lists a page whose canonical names another URL). | `canonical` |
+| TS-14 | [blog/old-guide.html](https://crawlcove.github.io/seo-test-site/blog/old-guide.html) | Canonical points to blog/first-burn-guide.html, which answers 404. | Canonical target is broken (4xx). Also expected: `sitemap-non-indexable-url` (the sitemap lists a page whose canonical names another URL). | `canonical-to-noindex` |
 | TS-15 | [blog/winter-guide.html](https://crawlcove.github.io/seo-test-site/blog/winter-guide.html) | Canonical points to products/archive-sale.html, which is noindex. | Canonical points at a noindex page. Also expected: `sitemap-non-indexable-url` (the sitemap lists a page whose canonical names another URL). | `canonical-to-noindex` |
 | TS-16 | [blog/care-tips.html](https://crawlcove.github.io/seo-test-site/blog/care-tips.html) | Canonical is .../seo-test-site/blog with no trailing slash, which GitHub Pages answers with a 301 to /blog/. | Canonical points at a redirect. Also expected: `sitemap-non-indexable-url` (the sitemap lists a page whose canonical names another URL). | `canonical-to-redirect` |
 | TS-17 | [blog/http-canonical.html](https://crawlcove.github.io/seo-test-site/blog/http-canonical.html) | Canonical uses http:// on an https site. | Insecure (http) canonical. | `insecure-canonical` |
@@ -151,6 +151,11 @@ Some pages trigger a second, expected finding as a side effect (for example the 
 | ID | URL | What is planted | A crawler should report | Crawl Cove check |
 |---|---|---|---|---|
 | TS-50 | [products/ember.html](https://crawlcove.github.io/seo-test-site/products/ember.html) | One JSON-LD block has a trailing comma (invalid JSON); a second Product block has no name. | Unparseable JSON-LD; Product missing a required property. | `schema-validity` |
+| TS-56 | [products/gift-box.html](https://crawlcove.github.io/seo-test-site/products/gift-box.html) | The Product carries aggregateRating with ratingValue &quot;0.0&quot; and reviewCount &quot;0&quot;, as many shop templates print on a product nobody has reviewed. | A rating Google cannot show (a count of 0). | `schema-validity` |
+| TS-57 | [products/tea-lights.html](https://crawlcove.github.io/seo-test-site/products/tea-lights.html) | The Product has an Offer with availability and a url but no price. | Product offer has no price, which Google's product snippet requires. | `schema-validity` |
+| TS-58 | [blog/wax-blends.html](https://crawlcove.github.io/seo-test-site/blog/wax-blends.html) | An FAQPage whose second Question has an empty name and an Answer with empty text. | FAQ question with no question text and no answer text. | `schema-validity` |
+| TS-59 | [blog/soy-vs-paraffin.html](https://crawlcove.github.io/seo-test-site/blog/soy-vs-paraffin.html) | BlogPosting datePublished is &quot;Thursday, October 2, 2026 at 9:00 am +0100&quot;, as some Shopify themes print it, not ISO 8601. | A date that is not ISO 8601 (low). | `schema-validity` |
+| TS-60 | [blog/care-tips.html](https://crawlcove.github.io/seo-test-site/blog/care-tips.html) | A BreadcrumbList whose second ListItem has &quot;name&quot;: &quot;&quot;. | Breadcrumb item with no name. | `schema-validity` |
 
 ## Social
 

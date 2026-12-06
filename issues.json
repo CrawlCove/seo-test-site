@@ -143,7 +143,7 @@
       "area": "Canonicals",
       "planted": "Canonical points to blog/first-burn-guide.html, which answers 404.",
       "expect": "Canonical target is broken (4xx).",
-      "check": "canonical",
+      "check": "canonical-to-noindex",
       "alsoExpected": [
         "sitemap-non-indexable-url (the sitemap lists a page whose canonical names another URL)"
       ],
@@ -555,6 +555,56 @@
       "check": "schema-validity",
       "urls": [
         "https://crawlcove.github.io/seo-test-site/products/ember.html"
+      ]
+    },
+    {
+      "id": "TS-56",
+      "area": "Structured data",
+      "planted": "The Product carries aggregateRating with ratingValue \"0.0\" and reviewCount \"0\", as many shop templates print on a product nobody has reviewed.",
+      "expect": "A rating Google cannot show (a count of 0).",
+      "check": "schema-validity",
+      "urls": [
+        "https://crawlcove.github.io/seo-test-site/products/gift-box.html"
+      ]
+    },
+    {
+      "id": "TS-57",
+      "area": "Structured data",
+      "planted": "The Product has an Offer with availability and a url but no price.",
+      "expect": "Product offer has no price, which Google's product snippet requires.",
+      "check": "schema-validity",
+      "urls": [
+        "https://crawlcove.github.io/seo-test-site/products/tea-lights.html"
+      ]
+    },
+    {
+      "id": "TS-58",
+      "area": "Structured data",
+      "planted": "An FAQPage whose second Question has an empty name and an Answer with empty text.",
+      "expect": "FAQ question with no question text and no answer text.",
+      "check": "schema-validity",
+      "urls": [
+        "https://crawlcove.github.io/seo-test-site/blog/wax-blends.html"
+      ]
+    },
+    {
+      "id": "TS-59",
+      "area": "Structured data",
+      "planted": "BlogPosting datePublished is \"Thursday, October 2, 2026 at 9:00 am +0100\", as some Shopify themes print it, not ISO 8601.",
+      "expect": "A date that is not ISO 8601 (low).",
+      "check": "schema-validity",
+      "urls": [
+        "https://crawlcove.github.io/seo-test-site/blog/soy-vs-paraffin.html"
+      ]
+    },
+    {
+      "id": "TS-60",
+      "area": "Structured data",
+      "planted": "A BreadcrumbList whose second ListItem has \"name\": \"\".",
+      "expect": "Breadcrumb item with no name.",
+      "check": "schema-validity",
+      "urls": [
+        "https://crawlcove.github.io/seo-test-site/blog/care-tips.html"
       ]
     },
     {
