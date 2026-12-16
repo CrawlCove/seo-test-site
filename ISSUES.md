@@ -4,7 +4,7 @@ Site: https://crawlcove.github.io/seo-test-site/
 
 This file is generated from `build/pages.mjs` together with the pages, so it always matches what is deployed. The same list is in [`issues.json`](issues.json) for scripts that score a crawler automatically.
 
-**60 planted problems** across 53 pages and 1 sitemap-only URL. Each row says what is wrong, what a crawler should report, and which [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=referral&utm_campaign=seo-test-site) check reports it.
+**61 planted problems** across 53 pages and 1 sitemap-only URL. Each row says what is wrong, what a crawler should report, and which [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=referral&utm_campaign=seo-test-site) check reports it.
 
 ## How to score a crawler
 
@@ -156,6 +156,7 @@ Some pages trigger a second, expected finding as a side effect (for example the 
 | TS-58 | [blog/wax-blends.html](https://crawlcove.github.io/seo-test-site/blog/wax-blends.html) | An FAQPage whose second Question has an empty name and an Answer with empty text. | FAQ question with no question text and no answer text. | `schema-validity` |
 | TS-59 | [blog/soy-vs-paraffin.html](https://crawlcove.github.io/seo-test-site/blog/soy-vs-paraffin.html) | BlogPosting datePublished is &quot;Thursday, October 2, 2026 at 9:00 am +0100&quot;, as some Shopify themes print it, not ISO 8601. | A date that is not ISO 8601 (low). | `schema-validity` |
 | TS-60 | [blog/care-tips.html](https://crawlcove.github.io/seo-test-site/blog/care-tips.html) | A BreadcrumbList whose second ListItem has &quot;name&quot;: &quot;&quot;. | Breadcrumb item with no name. | `schema-validity` |
+| TS-61 | [contact/](https://crawlcove.github.io/seo-test-site/contact/) | An Organization block for Harbour Lights itself, with aggregateRating 4.9 from 212 reviews, as review widgets add. Google shows no review stars for a business rating itself. | A star rating the business gives itself (low). | `self-serving-review-markup` |
 
 ## Social
 

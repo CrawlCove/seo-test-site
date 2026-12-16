@@ -608,6 +608,16 @@
       ]
     },
     {
+      "id": "TS-61",
+      "area": "Structured data",
+      "planted": "An Organization block for Harbour Lights itself, with aggregateRating 4.9 from 212 reviews, as review widgets add. Google shows no review stars for a business rating itself.",
+      "expect": "A star rating the business gives itself (low).",
+      "check": "self-serving-review-markup",
+      "urls": [
+        "https://crawlcove.github.io/seo-test-site/contact/"
+      ]
+    },
+    {
       "id": "TS-51",
       "area": "Social",
       "planted": "No Open Graph or Twitter Card tags.",

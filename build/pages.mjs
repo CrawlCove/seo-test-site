@@ -807,6 +807,16 @@ document.getElementById('calculator').innerHTML = [
     title: 'Contact and Visit the Studio | Harbour Lights',
     desc: 'Find the studio on the Bristol harbourside, see opening hours, or call or email the team.',
     h1: 'Visit or contact us',
+    // TS-61: a reviews widget's Organization block rates the shop itself
+    jsonld: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: 'Harbour Lights',
+        url: BASE,
+        aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '212' },
+      },
+    ],
     body: p(
       'The studio is open to visitors on the first Saturday of every month from ten until four, and by appointment on weekdays. It is up one flight of stairs above the boatyard, so please call ahead if you need step-free access and we will bring candles down to you.',
       'Harbour Lights Candle Co., Unit 4, Wapping Wharf Boatyard, Bristol BS1 6WW. Telephone 0117 496 0123.',
@@ -1049,6 +1059,7 @@ export const issues = [
   { id: 'TS-58', area: 'Structured data', pages: ['blog/wax-blends.html'], planted: 'An FAQPage whose second Question has an empty name and an Answer with empty text.', expect: 'FAQ question with no question text and no answer text.', check: 'schema-validity' },
   { id: 'TS-59', area: 'Structured data', pages: ['blog/soy-vs-paraffin.html'], planted: 'BlogPosting datePublished is "Thursday, October 2, 2026 at 9:00 am +0100", as some Shopify themes print it, not ISO 8601.', expect: 'A date that is not ISO 8601 (low).', check: 'schema-validity' },
   { id: 'TS-60', area: 'Structured data', pages: ['blog/care-tips.html'], planted: 'A BreadcrumbList whose second ListItem has "name": "".', expect: 'Breadcrumb item with no name.', check: 'schema-validity' },
+  { id: 'TS-61', area: 'Structured data', pages: ['contact/index.html'], planted: 'An Organization block for Harbour Lights itself, with aggregateRating 4.9 from 212 reviews, as review widgets add. Google shows no review stars for a business rating itself.', expect: 'A star rating the business gives itself (low).', check: 'self-serving-review-markup' },
   { id: 'TS-51', area: 'Social', pages: ['blog/no-social.html'], planted: 'No Open Graph or Twitter Card tags.', expect: 'Missing social meta.', check: 'social-meta' },
   { id: 'TS-52', area: 'Local', pages: ['contact/index.html'], planted: 'A street address with a UK postcode and phone number in the main content; no LocalBusiness markup anywhere.', expect: 'Local business markup missing.', check: 'local-business-markup-missing' },
 ]
