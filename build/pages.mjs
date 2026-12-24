@@ -358,6 +358,9 @@ export const pages = [
         a('blog/winter-guide.html', 'Winter candle guide'),
         a('blog/care-tips.html', 'Ten candle care tips'),
         a('blog/http-canonical.html', 'Cleaning soot off a jar'),
+        a('blog/snuffing-a-candle.html', 'Snuffing a candle'),
+        a('blog/putting-out-a-candle.html', 'Putting out a candle'),
+        a('blog/how-to-put-out-a-candle.html', 'How to put out a candle safely'),
         a('blog/broken-links.html', 'Our suppliers'),
         a('blog/image-problems.html', 'Inside the studio, in pictures'),
         a('blog/mixed-content.html', 'Photographing candles'),
@@ -553,6 +556,46 @@ export const pages = [
         'If a candle is still misbehaving after all ten, write to us with a photo of the flame and the melt pool. We read every message, and the answer is usually a wick that needs a closer trim or a draught you have not noticed.',
         'The two habits people skip most are the long first burn and stopping at the last centimetre. Both feel wasteful, and both are what keep the glass from cracking and the pool from tunnelling over the life of the jar.',
       ),
+  },
+
+  // canonical chain: snuffing-a-candle -> putting-out-a-candle -> how-to-put-out-a-candle
+  {
+    path: 'blog/snuffing-a-candle.html',
+    title: 'Snuffing a Candle Without Smoke | Harbour Lights',
+    desc: 'Why a snuffer leaves less smoke than a breath, and how to use one on a jar candle.',
+    h1: 'Snuffing a candle',
+    canonical: 'blog/putting-out-a-candle.html',
+    body: p(
+      'A snuffer is a small metal bell on a long handle. Lower it over the flame until it almost touches the wax and hold it there for two seconds. The flame uses up the air inside the bell and goes out, and most of the smoke stays under the metal instead of drifting across the room.',
+      'We started selling snuffers because of the letters. People liked a scent all evening and then disliked the smell of the wick for ten minutes after they blew it out. The bell costs less than a tin candle and lasts for decades.',
+      'Clean the inside every few weeks with a drop of washing-up liquid. Soot builds up there and can fall back into the pool, where it leaves black specks that show up in a pale wax.',
+      'If the wick keeps glowing after you lift the bell, put it back for another second. A glowing wick burns away the part you need for the next lighting.',
+    ),
+  },
+  {
+    path: 'blog/putting-out-a-candle.html',
+    title: 'Putting Out a Candle: Lid, Dip or Snuffer | Harbour Lights',
+    desc: 'Three ways to put out a jar candle and what each one does to the wick, the wax and the glass.',
+    h1: 'Putting out a candle',
+    canonical: 'blog/how-to-put-out-a-candle.html',
+    body: p(
+      'Every jar we sell comes with a lid, and the lid is the simplest tool of the three. Set it on top and the flame dies in a few seconds. Lift it off again once the smoke has cleared, or the trapped smoke settles on the wax and dulls the scent next time.',
+      'Dipping takes a steadier hand. Use a bent wire to push the wick into the melted wax, then hook it straight up again. There is no smoke at all, and the wick comes out coated, so it lights easily the next day.',
+      'A snuffer sits between the two. It is quick, it keeps the smoke low, and it never touches the wax. It is the one we use in the studio, where we may have twenty test jars burning at once.',
+      'Whichever you choose, wait until the wax has gone hard before you move the jar. Hot wax that slops up the side leaves a film that will not melt back.',
+    ),
+  },
+  {
+    path: 'blog/how-to-put-out-a-candle.html',
+    title: 'How to Put Out a Candle Safely | Harbour Lights',
+    desc: 'Never use water, and never walk away from a smoking wick. The safe way to put out a container candle.',
+    h1: 'How to put out a candle safely',
+    body: p(
+      'Water is the one thing never to use. It sinks through hot wax, turns to steam and throws the wax out of the jar. It can also crack the glass. If a candle ever flares up, cover it with a metal lid or a damp tea towel and leave it alone until it is cold.',
+      'For an ordinary evening, cover the flame with a lid or a snuffer and stay in the room until the smoke stops. A wick can glow for a minute after the flame has gone, and a glowing wick beside a curtain is still a fire risk.',
+      'Blowing works, but do it gently and with a finger held up in front of your lips. The air splits around the finger and meets behind the flame, so the wax stays where it is.',
+      'Check the jar last. If the glass is too hot to hold at the base, the candle has burned for too long. Give it two hours to cool, trim the wick to five millimetres, and it is ready for tomorrow.',
+    ),
   },
 
   // canonical over plain http
@@ -1018,6 +1061,7 @@ export const issues = [
   { id: 'TS-15', area: 'Canonicals', pages: ['blog/winter-guide.html'], planted: 'Canonical points to products/archive-sale.html, which is noindex.', expect: 'Canonical points at a noindex page.', check: 'canonical-to-noindex' , alsoExpected: ['sitemap-non-indexable-url (the sitemap lists a page whose canonical names another URL)'] },
   { id: 'TS-16', area: 'Canonicals', pages: ['blog/care-tips.html'], planted: 'Canonical is .../seo-test-site/blog with no trailing slash, which GitHub Pages answers with a 301 to /blog/.', expect: 'Canonical points at a redirect.', check: 'canonical-to-redirect' , alsoExpected: ['sitemap-non-indexable-url (the sitemap lists a page whose canonical names another URL)'] },
   { id: 'TS-17', area: 'Canonicals', pages: ['blog/http-canonical.html'], planted: 'Canonical uses http:// on an https site.', expect: 'Insecure (http) canonical.', check: 'insecure-canonical' },
+  { id: 'TS-62', area: 'Canonicals', pages: ['blog/snuffing-a-candle.html'], planted: 'A canonical chain: this page names blog/putting-out-a-candle.html, which names blog/how-to-put-out-a-candle.html, which names itself. All three answer 200.', expect: 'Canonical chain: the target is itself canonicalised elsewhere. The final URL is blog/how-to-put-out-a-candle.html.', check: null, alsoExpected: ['sitemap-non-indexable-url (the sitemap lists two pages whose canonical names another URL)'] },
   { id: 'TS-18', area: 'Canonicals', pages: ['products/tea-lights.html'], planted: 'Two canonical tags pointing to different URLs.', expect: 'Multiple canonical tags.', check: 'multiple-canonical-tags' },
   { id: 'TS-19', area: 'Broken resources', pages: ['blog/broken-links.html', 'products/discontinued-tins.html'], planted: 'Link to products/discontinued-tins.html, which does not exist.', expect: 'Broken internal link: the target answers 404.', check: 'status-code-404' },
   { id: 'TS-20', area: 'Broken resources', pages: ['blog/broken-links.html'], planted: 'Image img/supplier-map.png does not exist.', expect: 'Broken image (404).', check: 'broken-image' },

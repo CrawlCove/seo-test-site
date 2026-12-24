@@ -188,6 +188,19 @@
       ]
     },
     {
+      "id": "TS-62",
+      "area": "Canonicals",
+      "planted": "A canonical chain: this page names blog/putting-out-a-candle.html, which names blog/how-to-put-out-a-candle.html, which names itself. All three answer 200.",
+      "expect": "Canonical chain: the target is itself canonicalised elsewhere. The final URL is blog/how-to-put-out-a-candle.html.",
+      "check": null,
+      "alsoExpected": [
+        "sitemap-non-indexable-url (the sitemap lists two pages whose canonical names another URL)"
+      ],
+      "urls": [
+        "https://crawlcove.github.io/seo-test-site/blog/snuffing-a-candle.html"
+      ]
+    },
+    {
       "id": "TS-18",
       "area": "Canonicals",
       "planted": "Two canonical tags pointing to different URLs.",
