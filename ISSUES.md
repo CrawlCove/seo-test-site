@@ -4,7 +4,7 @@ Site: https://crawlcove.github.io/seo-test-site/
 
 This file is generated from `build/pages.mjs` together with the pages, so it always matches what is deployed. The same list is in [`issues.json`](issues.json) for scripts that score a crawler automatically.
 
-**61 planted problems** across 53 pages and 1 sitemap-only URL. Each row says what is wrong, what a crawler should report, and which [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=referral&utm_campaign=seo-test-site) check reports it.
+**62 planted problems** across 56 pages and 1 sitemap-only URL. Each row says what is wrong, what a crawler should report, and which [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=referral&utm_campaign=seo-test-site) check reports it.
 
 ## How to score a crawler
 
@@ -55,6 +55,7 @@ Some pages trigger a second, expected finding as a side effect (for example the 
 | TS-15 | [blog/winter-guide.html](https://crawlcove.github.io/seo-test-site/blog/winter-guide.html) | Canonical points to products/archive-sale.html, which is noindex. | Canonical points at a noindex page. Also expected: `sitemap-non-indexable-url` (the sitemap lists a page whose canonical names another URL). | `canonical-to-noindex` |
 | TS-16 | [blog/care-tips.html](https://crawlcove.github.io/seo-test-site/blog/care-tips.html) | Canonical is .../seo-test-site/blog with no trailing slash, which GitHub Pages answers with a 301 to /blog/. | Canonical points at a redirect. Also expected: `sitemap-non-indexable-url` (the sitemap lists a page whose canonical names another URL). | `canonical-to-redirect` |
 | TS-17 | [blog/http-canonical.html](https://crawlcove.github.io/seo-test-site/blog/http-canonical.html) | Canonical uses http:// on an https site. | Insecure (http) canonical. | `insecure-canonical` |
+| TS-62 | [blog/snuffing-a-candle.html](https://crawlcove.github.io/seo-test-site/blog/snuffing-a-candle.html) | A canonical chain: this page names blog/putting-out-a-candle.html, which names blog/how-to-put-out-a-candle.html, which names itself. All three answer 200. | Canonical chain: the target is itself canonicalised elsewhere. The final URL is blog/how-to-put-out-a-candle.html. Also expected: `sitemap-non-indexable-url` (the sitemap lists two pages whose canonical names another URL). | none yet |
 | TS-18 | [products/tea-lights.html](https://crawlcove.github.io/seo-test-site/products/tea-lights.html) | Two canonical tags pointing to different URLs. | Multiple canonical tags. | `multiple-canonical-tags` |
 
 ## Broken resources

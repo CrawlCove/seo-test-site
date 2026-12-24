@@ -21,7 +21,7 @@ curl -s https://raw.githubusercontent.com/CrawlCove/seo-test-site/main/issues.js
 |---|---|
 | Titles and meta descriptions | duplicate titles, missing title, 140-character title, two `<title>` tags, duplicate and missing descriptions |
 | Headings | missing H1, two H1s, the same H1 on two pages, H1 straight to H4 |
-| Indexing and canonicals | noindex page in the sitemap, canonical to a 404, to a noindex page, to a redirect, over http, two canonical tags |
+| Indexing and canonicals | noindex page in the sitemap, canonical to a 404, to a noindex page, to a redirect, over http, a chain of two canonicals, two canonical tags |
 | Broken resources | internal 404 link, broken image, broken stylesheet, broken external link |
 | Images | no alt, `alt="image"`, no dimensions, lazy-loaded first image, an 800 KB PNG |
 | Links | "click here" anchors, nofollowed internal link, icon link with no name, malformed href, misspelt scheme that 404s, link to a redirect, an http link that takes two redirects |
@@ -42,7 +42,7 @@ It is useful for comparing crawlers, for regression-testing your own crawler or 
 
 ## Works with Crawl Cove
 
-Every problem here maps to a check in [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=referral&utm_campaign=seo-test-site), the desktop SEO crawler, and the check id is in the last column of ISSUES.md.
+The last column of ISSUES.md names the check in [Crawl Cove](https://crawlcove.com/?utm_source=github&utm_medium=referral&utm_campaign=seo-test-site), the desktop SEO crawler, that reports each problem. "none yet" means it does not report that one.
 
 ## Build it yourself
 
